@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PJAudio"
+version = "1.0.0"
+description = "Hệ thống cảnh báo từ khóa - Lắng nghe các từ khóa trong âm thanh hệ thống"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Kian-LEEN", email = "cp.enderboy@gmail.com"}
+]
+keywords = ["audio", "speech-recognition", "keyword-detection", "whisper", "alert"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "PyQt6",
+    "PyAudioWPatch",
+    "sounddevice",
+    "numpy",
+    "faster-whisper",
+    "pydub",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "nvidia-cublas-cu12",
+    "nvidia-cudnn-cu12",
+]
+dev = [
+    "pytest",
+    "pyinstaller",
+]
+
+[project.urls]
+Homepage = "https://github.com/Kian-LEEN"
+Documentation = "https://github.com/Kian-LEEN/sound-detector#readme"
+Repository = "https://github.com/Kian-LEEN/sound-detector.git"
+Issues = "https://github.com/Kian-LEEN/sound-detector/issues"
+
+[project.gui-scripts]
+pjaudio = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["resources/**/*"]

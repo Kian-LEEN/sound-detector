@@ -1,0 +1,21 @@
+# Core dependencies
+PyQt6
+PyQt6-Qt6
+
+# Audio capture (WASAPI loopback support for Windows)
+PyAudioWPatch
+sounddevice
+numpy
+
+# Speech recognition (CUDA GPU version)
+faster-whisper
+ctranslate2
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+
+# Utilities
+pydub
+python-dotenv
+
+# Build tools
+pyinstaller

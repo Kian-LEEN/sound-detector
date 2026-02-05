@@ -1,0 +1,24 @@
+# Core dependencies
+PyQt6>=6.5.0
+PyQt6-Qt6>=6.5.0
+
+# Audio capture (WASAPI loopback support for Windows)
+PyAudioWPatch>=0.2.12.6
+sounddevice>=0.4.6
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Speech recognition (CPU version)
+faster-whisper>=1.0.0
+ctranslate2>=4.0.0
+
+# Windows volume control
+pycaw>=20230407
+comtypes>=1.2.0
+
+# Utilities
+pydub>=0.25.1
+python-dotenv>=1.0.0
+
+# Build tools
+pyinstaller>=6.0.0
