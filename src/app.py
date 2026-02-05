@@ -5,10 +5,20 @@ PJAudio - Main Application Module
 import sys
 import os
 import traceback
+
+# Fix for PyInstaller --noconsole: redirect stdout/stderr if None
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, 'w')
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, 'w')
+
 import faulthandler
 
-# Enable faulthandler to catch segfaults
-faulthandler.enable()
+# Enable faulthandler to catch segfaults (only if stderr is available)
+try:
+    faulthandler.enable()
+except Exception:
+    pass  # Ignore if stderr is not available
 
 
 def main():
@@ -97,9 +107,18 @@ def main():
         return app.exec()
         
     except Exception as e:
-        print(f"FATAL ERROR: {e}", file=sys.stderr)
-        traceback.print_exc()
-        input("Press Enter to exit...")
+        error_msg = f"FATAL ERROR: {e}\n{traceback.format_exc()}"
+        print(error_msg, file=sys.stderr)
+        
+        # Show error dialog if possible (PyQt might not be available)
+        try:
+            from PyQt6.QtWidgets import QApplication, QMessageBox
+            if QApplication.instance() is None:
+                app = QApplication(sys.argv)
+            QMessageBox.critical(None, "Lỗi nghiêm trọng", error_msg[:1000])
+        except:
+            pass
+        
         return 1
 
 

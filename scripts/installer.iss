@@ -4,7 +4,7 @@
 #define MyAppName "PJAudio"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "PJAudio"
-#define MyAppURL "https://github.com/yourusername/pjaudio"
+#define MyAppURL "https://github.com/Kian-LEEN/sound-detector"
 #define MyAppExeName "PJAudio.exe"
 
 [Setup]
